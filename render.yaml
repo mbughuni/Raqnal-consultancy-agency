@@ -1,0 +1,16 @@
+# Render Blueprint for the RaqNal backend API.
+# In Render: New + -> Blueprint -> pick this repo. Render reads this file.
+services:
+  - type: web
+    name: raqnal-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: MONGO_URI
+        sync: false # you paste your MongoDB Atlas connection string in Render
+      - key: JWT_SECRET
+        generateValue: true # Render creates a random secret
